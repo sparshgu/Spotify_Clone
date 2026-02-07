@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify - My Music List</title>
+  <link rel="stylesheet" href="so.css">
+  <script src="https://kit.fontawesome.com/cc0ed7f94a.js" crossorigin="anonymous"></script>
+  <meta name="description" content="A simple music player demo (local files).">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li class="brand">
+          <img src="spotify.jpeg" alt="Spotify-style logo"> Spotify
+        </li>
+        <li><a href="playlist.html">Playlist</a></li>
+        <li><a href="favourite.html">Favourite</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    <div class="songlist">
+      <h1>Best of NCS - No Copyright Sounds</h1>
+      <div class="songItemContainer">
+        <!-- Songs will be injected dynamically by script.js -->
+      </div>
+    </div>
+    <div class="songBanner"></div>
+  </main>
+
+  <!-- Bottom Player -->
+  <div class="bottom" role="region" aria-label="Music player">
+    <input type="range" class="myProgressBar" id="myProgressBar" min="0" value="0" max="100" aria-label="Seek">
+    <div class="icons" role="group" aria-label="Playback controls">
+      <i class="fa-solid fa-backward-step" tabindex="0" role="button" aria-label="Previous"></i>
+      <i class="fa-solid fa-circle-play" id="masterPlay" tabindex="0" role="button" aria-label="Play/Pause"></i>
+      <i class="fa-solid fa-forward-step" tabindex="0" role="button" aria-label="Next"></i>
+    </div>
+    <div class="songInfo">
+      <img src="song.gif" width="75" alt="Playing animation" id="gif">
+      <span id="currentSongTitle">Let Me Love You - Justin Bieber</span>
+    </div>
+  </div>
+
+  <script src="player.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

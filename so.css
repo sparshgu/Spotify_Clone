@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Varela+Round&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(184, 219, 177);
+  font-family: 'Varela Round', sans-serif;
+}
+
+/* Navigation */
+nav ul {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  background-color: black;
+  color: white;
+  padding: 10px;
+}
+
+nav ul li {
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+.brand img {
+  border-radius: 50%;
+  height: 32px;
+  margin-right: 8px;
+}
+
+/* Main Container */
+.container {
+  min-height: 72vh;
+  background-color: rgb(21, 14, 14);
+  color: white;
+  display: flex;
+  margin: 23px auto;
+  width: 90%;
+  max-width: 1100px;
+  border-radius: 12px;
+  padding: 34px;
+  background-image: url('1573709.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Footer Player */
+.bottom {
+  position: fixed;
+  height: 120px;
+  background-color: black;
+  color: wheat;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.icons {
+  margin-top: 15px;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.icons i:focus {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.myProgressBar {
+  width: 80vw;
+  cursor: pointer;
+}
+
+/* Song List */
+.songItemContainer {
+  margin-top: 40px;
+}
+
+.songItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: white;
+  color: black;
+  border-radius: 15px;
+  margin: 12px 0;
+  padding: 8px 12px;
+}
+
+.playlistList {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+}
+
+.playlistList li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin: 6px 0;
+  background: rgba(255,255,255,0.9);
+  cursor: pointer;
+}
+
+.playlistList li.playing {
+  background: #ffd54f;
+  font-weight: 700;
+}
+
+.songItem img {
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+
+.songItem span {
+  padding: 0 8px;
+}
+
+.timestamp {
+  margin: 0 12px;
+}
+
+.timestamp i {
+  cursor: pointer;
+}
+
+/* Song Info */
+.songInfo {
+  position: absolute;
+  left: 10vw;
+  display: flex;
+  align-items: center;
+  font-family: 'Varela Round', sans-serif;
+}
+
+.songInfo img {
+  height: 48px;
+  opacity: 0;
+  transition: opacity 0.5s ease-in;
+}
+
+.timestamp i:focus {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}

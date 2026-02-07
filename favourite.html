@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Favourite Songs</title>
+  <link rel="stylesheet" href="so.css">
+  <script src="https://kit.fontawesome.com/cc0ed7f94a.js" crossorigin="anonymous"></script>
+  <meta name="description" content="Your favourite songs list">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li class="brand">
+          <a href="index.html"><img src="spotify.jpeg" alt="logo"> Spotify</a>
+        </li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="playlist.html">Playlist</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="favourites">
+      <h1>Favourite Songs</h1>
+
+      <div class="player">
+        <audio id="favAudio" controls preload="metadata">
+          <source id="favSource" src="" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <div id="favNow">Select a favourite to play</div>
+      </div>
+
+      <ul class="playlistList" id="favList">
+        <li data-src="song/1.mp3" data-img="new 1.jpg">1. Ocean Breeze</li>
+        <li data-src="song/2.mp3" data-img="1573709.jpg">2. Mountain Echo</li>
+        <li data-src="song/3.mp3" data-img="mmm1.jpg">3. Forest Rain</li>
+        <li data-src="song/4.mp3" data-img="IMG-20240825-WA0010(1).jpg">4. Desert Storm</li>
+        <li data-src="song/5.mp3" data-img="WhatsApp Image 2025-08-04 at 13,38,23_fbd15543-Picsart-AiImageEnhancer (1).jpg">5. Sunset Glow</li>
+        <li data-src="song/6.mp3" data-img="WhatsApp Image 2025-09-29 at 16.58.28_56a9ac64.jpg">6. Starry Night</li>
+        <li data-src="song/7.mp3" data-img="profile-pic (1).png">7. Peaceful Mind</li>
+        <li data-src="song/8.mp3" data-img="project2.png">8. Happy Times</li>
+        <li data-src="song/9.mp3" data-img="new 1.jpg">9. Dreamy Clouds</li>
+        <li data-src="song/10.mp3" data-img="1573709.jpg">10. Eternal Love</li>
+      </ul>
+
+    </section>
+  </main>
+
+  <script src="player.js" defer></script>
+  <script>
+    (function(){
+      const list = document.getElementById('favList');
+      const audio = document.getElementById('favAudio');
+      const source = document.getElementById('favSource');
+      const now = document.getElementById('favNow');
+      if(!list || !audio || !source) return;
+
+      list.addEventListener('click', (e) => {
+        const li = e.target.closest('li[data-src]');
+        if(!li) return;
+        const src = li.getAttribute('data-src');
+        const img = li.getAttribute('data-img');
+        source.src = src;
+        audio.load();
+        audio.play().catch(err => console.warn('Play failed:', err));
+        const title = li.textContent.replace(/^[0-9]+\.\s*/,'');
+        now.innerHTML = img ? `<img src="${img}" style="height:80px;border-radius:8px;margin-right:10px;" alt="cover"> <span>${title} — Playing</span>` : `${title} — Playing`;
+        Array.from(list.children).forEach(el => el.classList.remove('playing'));
+        li.classList.add('playing');
+      });
+    })();
+  </script>
+
+</body>
+</html>
